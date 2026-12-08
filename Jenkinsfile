@@ -12,7 +12,7 @@ pipeline {
     }
     environment {
         PATH = "/usr/local/bin/:$PATH"
-        IMAGE = "openlmis/openlmis-ui"
+        IMAGE = "openlmisgambia/openlmis-ui"
         // Compiled into asset URLs, so the published image is tied to this prefix.
         BASE_PATH = "/v2"
     }
@@ -22,7 +22,7 @@ pipeline {
                 checkout scm
 
                 withCredentials([usernamePassword(
-                    credentialsId: "cad2f741-7b1e-4ddd-b5ca-2959d40f62c2",
+                    credentialsId: "dbfcc60b-6c02-46d7-9019-c544fd177d44",
                     usernameVariable: "USER",
                     passwordVariable: "PASS"
                 )]) {
