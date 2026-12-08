@@ -30,11 +30,10 @@ pipeline {
                     sh 'docker login -u $USER -p $PASS'
                 }
                 script {
-                    def properties = readProperties file: 'project.properties'
-                    if (!properties.version) {
+                    VERSION = sh(script: "sed -n 's/^version=//p' project.properties", returnStdout: true).trim()
+                    if (!VERSION) {
                         error("version property not found")
                     }
-                    VERSION = properties.version
                     currentBuild.displayName += " - " + VERSION
                 }
             }
