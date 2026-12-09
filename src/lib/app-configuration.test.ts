@@ -212,7 +212,7 @@ describe('loadAppConfiguration', () => {
 
 describe('applyBranding', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<link rel="icon" type="image/png" href="/olmis.png" />';
+    document.head.innerHTML = '<link rel="icon" type="image/png" href="/gambia-logo.png" />';
   });
 
   it('names the tab and sets the favicon from the configuration', () => {
@@ -268,15 +268,15 @@ describe('applyBranding', () => {
     applyBranding(DEFAULT_APP_CONFIGURATION);
 
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    expect(document.title).toBe('OpenLMIS');
+    expect(document.title).toBe('The Gambia OpenLMIS');
     expect(icon?.getAttribute('href')).toBe(DEFAULT_LOGO_URL);
-    expect(DEFAULT_LOGO_URL).toBe(`${import.meta.env.BASE_URL}olmis.png`);
+    expect(DEFAULT_LOGO_URL).toBe(`${import.meta.env.BASE_URL}gambia-logo.png`);
   });
 });
 
 describe('getAppName', () => {
-  it('is the configured name, or OpenLMIS', () => {
-    expect(getAppName(DEFAULT_APP_CONFIGURATION)).toBe('OpenLMIS');
+  it('is the configured name, or The Gambia OpenLMIS', () => {
+    expect(getAppName(DEFAULT_APP_CONFIGURATION)).toBe('The Gambia OpenLMIS');
     expect(getAppName(parseAppConfiguration(stored))).toBe('SIGECA');
   });
 });

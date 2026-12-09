@@ -6,7 +6,7 @@ const CACHE_KEY = 'openlmis-ui.app-configuration';
 const LOAD_TIMEOUT_MS = 3000;
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
-export const DEFAULT_LOGO_URL = `${import.meta.env.BASE_URL}olmis.png`;
+export const DEFAULT_LOGO_URL = `${import.meta.env.BASE_URL}gambia-logo.png`;
 
 export const APPEARANCES = ['light', 'dark', 'system'] as const;
 
