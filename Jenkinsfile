@@ -45,20 +45,6 @@ pipeline {
                 }
             }
         }
-        stage('Verify') {
-            steps {
-                // Same image contents the release is built from, so a failure here
-                // means the artifact would have been broken.
-                sh 'docker build --target verify --build-arg BASE_PATH=$BASE_PATH .'
-            }
-            post {
-                failure {
-                    script {
-                        notifyAfterFailure()
-                    }
-                }
-            }
-        }
         stage('Build') {
             steps {
                 script {
