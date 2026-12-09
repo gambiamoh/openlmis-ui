@@ -3,12 +3,11 @@
 The new OpenLMIS UI for Gambia. It is the [core OpenLMIS UI](https://github.com/OpenLMIS/openlmis-ui)
 plus Gambia's changes, served under `/v2` beside the current Gambia UI.
 
-| | |
-|---|---|
-| Core repo | [OpenLMIS/openlmis-ui](https://github.com/OpenLMIS/openlmis-ui) (`upstream`) |
-| Image | [`openlmisgambia/openlmis-ui`](https://hub.docker.com/r/openlmisgambia/openlmis-ui) |
-| Version | `project.properties` |
-| Builds | Gambia's Jenkins, job "[New UI] OpenLMIS Gambia UI" |
+- **Core repo:** [OpenLMIS/openlmis-ui](https://github.com/OpenLMIS/openlmis-ui) (`upstream`)
+- **Image:** [`openlmisgambia/openlmis-ui`](https://hub.docker.com/r/openlmisgambia/openlmis-ui)
+- **Version:** `project.properties`
+- **Checks:** GitHub Actions on every pull request and `master` push
+- **Image builds:** Gambia's Jenkins, job "[New UI] OpenLMIS Gambia UI"
 
 ## Set up
 
@@ -46,8 +45,8 @@ README.
 
 ## Build and release
 
-Every `master` build on Jenkins pushes `openlmisgambia/openlmis-ui:<version>`. Pull request
-builds only verify and build. Gambia versions are independent of core: bump `version` in
+GitHub Actions runs lint, tests and the build on every pull request. Every `master` build on
+Jenkins pushes `openlmisgambia/openlmis-ui:<version>`; pull request builds only build. Gambia versions are independent of core: bump `version` in
 `project.properties` to release, and note the core version it is built on.
 
 ## More
