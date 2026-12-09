@@ -165,7 +165,12 @@ function LotForm({ lot, onDone }: { lot: Lot; onDone: () => void }) {
           )}
           <form.AppField name="lotCode">
             {(field) => (
-              <field.TextField autoComplete="off" dir="ltr" label={t('lots.lot-code')} required />
+              <field.TextField
+                autoComplete="off"
+                dir="ltr"
+                label={t('lots.form.lot-code')}
+                required
+              />
             )}
           </form.AppField>
           <form.AppField name="expirationDate">
@@ -204,7 +209,7 @@ function LotFormSkeleton() {
       </FormDialogHeader>
       <FormDialogBody>
         <FieldGroup>
-          <FieldSkeleton label={t('lots.lot-code')} required />
+          <FieldSkeleton label={t('lots.form.lot-code')} required />
           <FieldSkeleton label={t('lots.expiration-date')} />
           <FieldSkeleton label={t('lots.manufacture-date')} />
         </FieldGroup>

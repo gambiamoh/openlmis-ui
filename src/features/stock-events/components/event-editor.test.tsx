@@ -1924,7 +1924,7 @@ describe('Receive editor', () => {
 
   it('shows VVM Status before adding when an offered product uses VVM and blank stock on hand', async () => {
     const { user } = receiveSetup();
-    await screen.findByRole('columnheader', { name: 'Lot Code' });
+    await screen.findByRole('columnheader', { name: 'Batch Code' });
     expect(screen.getByRole('columnheader', { name: 'Expiry Date' })).toBeInTheDocument();
     expect(await screen.findByRole('columnheader', { name: 'VVM Status' })).toBeInTheDocument();
     await pick(user, 'Vaccine');
@@ -1932,7 +1932,7 @@ describe('Receive editor', () => {
     await user.click(screen.getByRole('button', { name: 'Add' }));
     expect(screen.getByRole('columnheader', { name: 'VVM Status' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: /^VVM Status, Vaccine/ })).toBeInTheDocument();
-    expect(cell(1, 'Lot Code')).toHaveTextContent('Product Has No Lots');
+    expect(cell(1, 'Batch Code')).toHaveTextContent('Product Has No Lots');
     expect(cell(1, 'Stock On Hand')).toHaveTextContent(/^$/);
   });
 
