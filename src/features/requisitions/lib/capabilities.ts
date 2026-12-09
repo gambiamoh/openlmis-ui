@@ -99,7 +99,6 @@ export function requisitionCapabilities(context: CapabilityContext) {
       !emergency &&
       hasSkip &&
       (creator || authorizer || (approver && !!context.unskipWhenApproving)),
-    skippedFilter: !emergency && !!skipColumn && legacyEditor,
     productFilter: legacyEditor,
     approver,
   };

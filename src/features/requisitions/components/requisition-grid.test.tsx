@@ -78,7 +78,6 @@ function Harness({
   tab = 'fullSupply',
   supplyingStock = false,
   editable = false,
-  skippedFilter = editable,
   productFilter = true,
   deferSearch = false,
   pending = false,
@@ -89,7 +88,6 @@ function Harness({
   tab?: 'fullSupply' | 'nonFullSupply';
   supplyingStock?: boolean;
   editable?: boolean;
-  skippedFilter?: boolean;
   productFilter?: boolean;
   deferSearch?: boolean;
   pending?: boolean;
@@ -135,7 +133,7 @@ function Harness({
     <RequisitionGridView
       record={current}
       editing={
-        editable || skippedFilter || productFilter
+        editable || productFilter
           ? {
               editor,
               editable,
@@ -144,7 +142,6 @@ function Harness({
                 ? ['requestedQuantity', 'totalStockoutDays', 'totalLossesAndAdjustments']
                 : [],
               skipLines: editable,
-              skippedFilter,
               productFilter,
               addFullSupplyProduct: false,
               addNonFullSupplyProduct: editable,
@@ -339,13 +336,27 @@ it.each([
     expect(screen.getByText(/^Medicine 0/)).toBeInTheDocument();
   },
 );
-it('does not hide skipped non-full-supply products', () => {
-  render(<Harness value={withSkipped} tab="nonFullSupply" />);
-  expect(screen.getByText(/^Medicine 0/)).toBeInTheDocument();
-  expect(
-    screen.queryByRole('checkbox', { name: 'requisitions.requisition.show-skipped' }),
-  ).not.toBeInTheDocument();
-});
+it.each(['fullSupply', 'nonFullSupply'] as const)(
+  'lets viewers filter skipped %s products without a skip column',
+  async (tab) => {
+    const user = userEvent.setup();
+    const value = {
+      ...requisition,
+      requisitionLineItems: requisition.requisitionLineItems.map((item, index) => ({
+        ...item,
+        skipped: index === 0,
+      })),
+    };
+    render(<Harness value={value} tab={tab} productFilter={false} />);
+    const show = screen.getByRole('checkbox', { name: 'requisitions.requisition.show-skipped' });
+    expect(show).toBeChecked();
+    expect(screen.getByText('Medicine 0')).toBeInTheDocument();
+    await user.click(show);
+    expect(screen.queryByText('Medicine 0')).not.toBeInTheDocument();
+    await user.click(show);
+    expect(screen.getByText('Medicine 0')).toBeInTheDocument();
+  },
+);
 it.each([false, true])(
   'hides skipped full-supply products even with a hidden skip column, emergency=%s',
   (emergency) => {
@@ -367,9 +378,9 @@ it.each([false, true])(
       />,
     );
     expect(screen.queryByText(/^Medicine 0/)).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('checkbox', { name: 'requisitions.requisition.show-skipped' }),
-    ).not.toBeInTheDocument();
+    const show = screen.queryByRole('checkbox', { name: 'requisitions.requisition.show-skipped' });
+    if (emergency) expect(show).not.toBeInTheDocument();
+    else expect(show).toBeChecked();
   },
 );
 it('shows only the access banner when supplying stock access is denied', () => {
@@ -690,7 +701,7 @@ it.each([true, false])(
         skipped: index === 0,
       })),
     };
-    render(<Harness value={value} editable={editable} skippedFilter />);
+    render(<Harness value={value} editable={editable} />);
     expect(screen.getByText('Medicine 0')).toBeInTheDocument();
     const skipped = screen.getByRole('checkbox', { name: 'requisitions.requisition.show-skipped' });
     expect(skipped).toBeChecked();

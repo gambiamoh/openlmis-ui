@@ -184,7 +184,7 @@ export function RequisitionGridView({
     () => models.filter((model) => model.fullSupply === (tab === 'fullSupply')),
     [models, tab],
   );
-  const skipFilter = !!editing?.skippedFilter && tab === 'fullSupply';
+  const skipFilter = !record.emergency;
   const productFilter = !!editing?.productFilter && tab === 'fullSupply';
   const product = productFilter ? search.product : undefined;
   const hideTemplate = hidesSkipped(record.template, tab);
@@ -1078,7 +1078,6 @@ export type GridEditing = {
   pending: boolean;
   editableColumns: readonly string[];
   skipLines: boolean;
-  skippedFilter: boolean;
   productFilter: boolean;
   addFullSupplyProduct: boolean;
   addNonFullSupplyProduct: boolean;

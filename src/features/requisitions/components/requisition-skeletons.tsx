@@ -345,7 +345,7 @@ function RequisitionGridPending({
         search={search}
         onSearchChange={noop}
         showSearch={!!editing?.productFilter && activeTab === 'fullSupply'}
-        showSkipFilter={!!editing?.skippedFilter && activeTab === 'fullSupply'}
+        showSkipFilter={record?.emergency === false}
         unit={unit}
         setUnit={noop}
         canSwitch={canSwitch}
