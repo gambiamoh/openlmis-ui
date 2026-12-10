@@ -212,7 +212,7 @@ describe('loadAppConfiguration', () => {
 
 describe('applyBranding', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<link rel="icon" type="image/png" href="/olmis.png" />';
+    document.head.innerHTML = '<link rel="icon" type="image/png" href="/gambia-logo.png" />';
   });
 
   it('names the tab and sets the favicon from the configuration', () => {
@@ -270,7 +270,7 @@ describe('applyBranding', () => {
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     expect(document.title).toBe('OpenLMIS');
     expect(icon?.getAttribute('href')).toBe(DEFAULT_LOGO_URL);
-    expect(DEFAULT_LOGO_URL).toBe(`${import.meta.env.BASE_URL}olmis.png`);
+    expect(DEFAULT_LOGO_URL).toBe(`${import.meta.env.BASE_URL}gambia-logo.png`);
   });
 });
 

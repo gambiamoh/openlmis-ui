@@ -140,6 +140,7 @@ export type EventKindConfig = {
     | 'make'
     | 'pageDescription'
     | 'product'
+    | 'lotColumn'
     | 'productPlaceholder'
     | 'noProducts'
     | 'clearTitle'
@@ -185,6 +186,7 @@ export const EVENT_KINDS = {
     newLots: 'none',
     copy: {
       eventType: 'transaction-history.type-adjustment',
+      lotColumn: 'stock-events.lot-code',
       pickerTitle: 'stock-adjustment.title',
       make: 'stock-adjustment.make',
       pageDescription: 'stock-adjustment.page-description',
@@ -242,6 +244,7 @@ export const EVENT_KINDS = {
       eventType: 'transaction-history.type-issue',
       pickerTitle: 'stock-issue.title',
       make: 'stock-issue.make',
+      lotColumn: 'stock-events.lot-code',
       pageDescription: 'stock-issue.page-description',
       product: 'stock-events.product',
       productPlaceholder: 'stock-events.select-product',
@@ -297,6 +300,7 @@ export const EVENT_KINDS = {
       eventType: 'transaction-history.type-receive',
       pickerTitle: 'stock-receive.title',
       make: 'stock-receive.make',
+      lotColumn: 'stock-events.receive.lot-code',
       pageDescription: 'stock-receive.page-description',
       noProducts: 'stock-receive.no-products',
       product: 'stock-events.product',
@@ -358,6 +362,7 @@ export const EVENT_KINDS = {
       eventType: 'stock-events.type-unpack',
       pickerTitle: 'stock-unpack.title',
       make: 'stock-unpack.make',
+      lotColumn: 'stock-events.lot-code',
       pageDescription: 'stock-unpack.page-description',
       editorTitle: 'stock-unpack.editor-title',
       editorDescription: 'stock-unpack.editor-description',

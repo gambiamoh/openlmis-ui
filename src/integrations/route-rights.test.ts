@@ -209,7 +209,6 @@ it.each([
   ['/administration/reasons', [RIGHTS.stockCardLineItemReasonsManage], RIGHTS.stockAdjust],
   ['/administration/system-notifications', [RIGHTS.systemNotificationsManage], RIGHTS.usersManage],
   ['/administration/lots', [RIGHTS.lotsManage], RIGHTS.orderablesManage],
-  ['/administration/one-network-integration', [RIGHTS.systemSettingsManage], RIGHTS.usersManage],
   ['/reports', [RIGHTS.reportsView], RIGHTS.usersManage],
   ['/stock-management/adjustments', [RIGHTS.stockAdjust], RIGHTS.stockCardsView],
   ['/stock-management/issue', [RIGHTS.stockAdjust], RIGHTS.stockCardsView],

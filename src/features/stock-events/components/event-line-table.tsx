@@ -106,7 +106,9 @@ export function usesCompactEventColumns(kind: ConfiguredEventKind, width?: numbe
   const minimum = EVENT_KINDS[kind].twoLineSelectMinWidth;
   return minimum !== null && width !== undefined && width >= minimum;
 }
-function columnLabel(id: CellId, key: ParseKeys, side: EventKindConfig['counterparty']): ParseKeys {
+function columnLabel(id: CellId, key: ParseKeys, config: EventKindConfig): ParseKeys {
+  if (id === 'lotCode') return config.copy.lotColumn;
+  const side = config.counterparty;
   if (side === 'none') return key;
   if (id === 'destination') return COUNTERPARTY[side].column;
   if (id === 'destinationComments') return COUNTERPARTY[side].comments;
@@ -656,7 +658,7 @@ export function EventLineTable({
               (id !== 'destination' && id !== 'destinationComments')) &&
             (config.reasons !== null || (id !== 'reason' && id !== 'comments')),
         ).map(([id, columnKey]) => {
-          const key = columnLabel(id, columnKey, config.counterparty);
+          const key = columnLabel(id, columnKey, config);
           return helper.display({
             id,
             header: () => (
@@ -952,7 +954,7 @@ function EventLineCard(props: Omit<CellProps, 'id'> & { columns: CellId[] }) {
       <CardRows>
         {details.map((id) => {
           const key = COLUMNS.find(([columnId]) => columnId === id)?.[1] ?? 'stock-events.product';
-          const label = t(columnLabel(id, key, config.counterparty));
+          const label = t(columnLabel(id, key, config));
           const cell = <LineCell key={id} {...cellProps} id={id} />;
           return CARD_READ_ONLY.includes(id) ? (
             <SettingsItem key={id} label={label}>

@@ -192,8 +192,10 @@ export async function fetchOrderRequestingFacilityIds(ids: readonly string[]): P
   ).data;
 }
 
-export function fetchOrderPdf(id: string, language: string) {
-  return fetchReport(`/orders/${id}/print`, { format: 'pdf', lang: language });
+export function fetchOrderPdf(id: string) {
+  return fetchReport('/reports/templates/common/51df1e63-cc34-4f7f-a58c-d0443c47bda3/pdf', {
+    order: id,
+  });
 }
 
 export function fetchOrderCsv(id: string) {

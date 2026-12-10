@@ -170,26 +170,16 @@ it('limits product additions and line skipping, including approver unskip', () =
   ).toBe(true);
 });
 
-it('offers Show Skipped Items and product search as legacy: submitters, authorizers, or anyone when unskip is on or unread', () => {
+it('offers product search to submitters, authorizers, or anyone when unskip is on or unread', () => {
   const viewer = { status: 'SUBMITTED' as const, grants: [] };
-  expect(policy().skippedFilter).toBe(true);
-  expect(policy({ ...viewer, grants: ['REQUISITION_AUTHORIZE'] }).skippedFilter).toBe(true);
-  expect(policy(viewer)).toMatchObject({ skippedFilter: false, productFilter: false });
+  expect(policy().productFilter).toBe(true);
+  expect(policy({ ...viewer, grants: ['REQUISITION_AUTHORIZE'] }).productFilter).toBe(true);
+  expect(policy(viewer).productFilter).toBe(false);
   expect(policy({ ...viewer, unskipWhenApproving: true }).productFilter).toBe(true);
-  expect(policy({ emergency: true }).productFilter).toBe(true);
-  expect(policy({ ...viewer, unskipWhenApproving: true }).skippedFilter).toBe(true);
-  expect(policy({ ...viewer, status: 'APPROVED', unskipSettingFailed: true }).skippedFilter).toBe(
+  expect(policy({ ...viewer, status: 'APPROVED', unskipSettingFailed: true }).productFilter).toBe(
     true,
   );
-  expect(policy({ emergency: true }).skippedFilter).toBe(false);
-  expect(policy({ template: { columnsMap: {} } }).skippedFilter).toBe(false);
-  expect(
-    policy({
-      template: {
-        columnsMap: { skipped: column('skipped', 0, { isDisplayed: false }) },
-      },
-    }).skippedFilter,
-  ).toBe(true);
+  expect(policy({ emergency: true }).productFilter).toBe(true);
 });
 
 it.each([false, true])(
