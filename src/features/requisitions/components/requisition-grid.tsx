@@ -211,7 +211,10 @@ export function RequisitionGridView({
     ],
     isSkipped,
   );
-  const skippedOff = skipFilter && search.skipped === false;
+  const skippedOff =
+    skipFilter &&
+    search.skipped === false &&
+    selected.some((model) => model.line.skipped && !hidden.has(model.line.id));
   const filtered = useMemo(
     () =>
       filterLines(selected, {

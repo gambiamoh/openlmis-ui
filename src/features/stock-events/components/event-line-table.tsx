@@ -700,7 +700,6 @@ export function EventLineTable({
                   {id === 'lotCode' && (
                     <TextSizer
                       labels={[
-                        t(key),
                         t('stock-events.no-lot-defined'),
                         t('stock-events.product-has-no-lots'),
                       ]}

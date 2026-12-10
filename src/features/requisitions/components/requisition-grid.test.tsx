@@ -821,3 +821,15 @@ it('measures product display units when sizing the UoI column', () => {
   );
   expect(measureText).toHaveBeenCalledWith('Tablet');
 });
+
+it('keeps the empty tab message when hiding skipped items on a tab with no products', () => {
+  render(
+    <Harness
+      value={{ ...requisition, requisitionLineItems: [] }}
+      tab="nonFullSupply"
+      initial={{ skipped: false }}
+    />,
+  );
+  expect(screen.getByText('requisitions.requisition.empty-non-full-supply')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'data-table.clear-filters' })).toBeNull();
+});

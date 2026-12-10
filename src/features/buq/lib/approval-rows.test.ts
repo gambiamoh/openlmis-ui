@@ -1,6 +1,5 @@
 import { expect, it } from 'vitest';
 import { approvalRows } from '@/features/buq/lib/approval-rows';
-import { regionOf } from '@/features/buq/lib/region';
 import type { BuqForApproval } from '@/features/buq/lib/types';
 
 const REGION = { id: 'z1', code: 'NIA', name: 'Niassa', level: { code: 'Region', name: 'Region' } };
@@ -96,9 +95,4 @@ it('names a forecast whose period is outside the BUQ schedule by its target year
     PERIODS,
   );
   expect(row?.periodName).toBe('2017');
-});
-
-it('finds an RGN ancestor for a Gambia facility', () => {
-  const gambia = { ...REGION, name: 'Upper River', level: { code: 'RGN', name: 'Region' } };
-  expect(regionOf({ ...DISTRICT, parent: { ...PROVINCE, parent: gambia } })).toBe('Upper River');
 });

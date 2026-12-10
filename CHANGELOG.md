@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- FM-222: Gambia legacy "batch" wording in English on the Lots edit dialog, Stock Card, Stock On Hand and the Receive line column.
+- FM-222: Gambia legacy English labels: "batch" wording on the Lots edit dialog, Stock Card, Stock On Hand, its tour and the Receive line column, and "Adjusted Quantity" on Stock Card.
 - FM-222: View Orders Print uses the Gambia order report (OG-16).
 - FM-222: BUQ recognizes the Gambia `RGN` region level code.
 
