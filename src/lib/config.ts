@@ -22,7 +22,7 @@ import type {
 } from '@/lib/types';
 
 export const appConfig = {
-  BRAND: 'The Gambia OpenLMIS',
+  BRAND: 'OpenLMIS',
 } as const;
 
 export const SUPPORTED_LANGUAGES = [
