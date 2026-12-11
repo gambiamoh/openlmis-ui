@@ -8,41 +8,53 @@ import { ThemeSwitcher } from '@/components/app-shell/theme-switcher';
 import { Button } from '@/components/ui/button';
 import { Card, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { FieldGroup } from '@/components/ui/field';
-import { useAppName } from '@/lib/app-configuration';
+import { useAppConfigurationStore, useAppName } from '@/lib/app-configuration';
 
 export function AuthPage({ title, children }: { title: string; children: ReactNode }) {
   const { t } = useTranslation();
   const appName = useAppName();
+  const name = useAppConfigurationStore((state) => state.configuration.appName);
 
   return (
     <section className="@container relative flex min-h-svh w-full flex-col items-center justify-center bg-muted px-4 pt-16 pb-8 text-foreground dark:bg-background">
       <title>{`${title} - ${appName}`}</title>
       <div className="absolute top-4 end-4 flex items-center gap-1">
-        <LanguageSwitcher />
         <ThemeSwitcher />
       </div>
 
-      <div className="grid w-full max-w-sm overflow-hidden rounded-xl bg-card shadow-sm ring-1 ring-foreground/10 @2xl:max-w-3xl @2xl:grid-cols-2">
-        <div className="flex min-w-0 items-center justify-center px-6 pt-6 @2xl:p-8">
-          <Logo className="size-24 object-contain @2xl:size-56" />
+      <div className="flex w-full max-w-sm flex-col items-center gap-4 @2xl:max-w-3xl @2xl:gap-6">
+        <p className="text-balance text-center font-bold text-lg leading-snug tracking-tight @2xl:text-2xl">
+          {name ?? t('gambia.app-header')}
+        </p>
+        <div className="grid w-full overflow-hidden rounded-xl bg-card shadow-sm ring-1 ring-foreground/10 @2xl:grid-cols-2">
+          <div className="flex min-w-0 items-center justify-center px-6 pt-6 @2xl:border-e @2xl:p-8">
+            <Logo className="size-24 object-contain @2xl:size-56" />
+          </div>
+          <div className="flex min-w-0 flex-col">
+            <div className="flex justify-end px-4 pt-4">
+              <LanguageSwitcher labelled />
+            </div>
+            <div className="flex-1">
+              <Card frame="none">
+                {children}
+                <CardFooter align="center">
+                  <p className="text-muted-foreground text-sm">
+                    {t('login.powered-by')}{' '}
+                    <a
+                      className="underline underline-offset-4 hover:text-primary"
+                      href="https://openlmis.org/"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      OpenLMIS
+                    </a>
+                    .
+                  </p>
+                </CardFooter>
+              </Card>
+            </div>
+          </div>
         </div>
-        <Card frame="flush">
-          {children}
-          <CardFooter align="center">
-            <p className="text-muted-foreground text-sm">
-              {t('login.powered-by')}{' '}
-              <a
-                className="underline underline-offset-4 hover:text-primary"
-                href="https://openlmis.org/"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                OpenLMIS
-              </a>
-              .
-            </p>
-          </CardFooter>
-        </Card>
       </div>
     </section>
   );
