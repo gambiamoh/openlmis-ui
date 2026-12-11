@@ -842,6 +842,7 @@
   "form.date-too-late": "Saisissez une date au plus tard le {date}.",
   "form.open-calendar": "Ouvrir Le Calendrier",
   "form.required": "Obligatoire",
+  "gambia.app-header": "The Gambia OpenLMIS",
   "geographic-zones.actions": "Actions",
   "geographic-zones.actions-for": "Actions pour {zone}",
   "geographic-zones.all-levels": "Tous les Niveaux",

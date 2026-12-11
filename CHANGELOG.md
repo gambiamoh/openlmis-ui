@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - FM-222: Gambia coat of arms as the default logo and favicon, and "The Gambia OpenLMIS" as the English sign-in heading.
+- FM-222: Sign-in pages show "The Gambia OpenLMIS" above a card with the coat of arms beside the form and a language picker in its corner, as in Gambia legacy.
 - FM-222: Show Skipped Items on every non-emergency requisition, as in Gambia legacy (OPSD-59).
 
 ### Changed
